@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#52664F">
+  <meta name="description" content="Between Frames · 一款给两个人的摄影与秘密任务游戏。世界很大，今天一起发现一点。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>photo | Between Frames</title>
+  <style>
+@charset "UTF-8";
+:root{--cream:#f5f1e8;--green:#52664f;--sage:#dce5d8;--brown:#90765d;--paper:#e8ddcc;--ink:#303b32;--gold:#b49b72;--line:#d5d4c5;--white:#fffdf7;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.75;overflow-wrap:anywhere;min-width:0}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2390765d' opacity='.23' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brown);outline-offset:4px}button:active:not(:disabled){transform:translateY(2px)}button svg{pointer-events:none}.icon{width:25px;height:25px;flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500}h2{font-family:var(--serif);font-size:1.65rem;line-height:1.5}h3{font-size:1.1rem}p+p{margin-top:1rem}a{color:var(--green)}button{border:0}main{max-width:1120px;padding:0 32px 40px;margin:auto;min-height:70vh;animation:page-in .3s ease-out}main:focus{outline:none}header{padding:env(safe-area-inset-top) 32px 0}.topbar{max-width:1056px;margin:auto;height:104px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}.wordmark{background:none;text-align:left;padding:0;font:italic 40px Georgia,serif;line-height:1}.wordmark span{display:block;font:9px/1.5 var(--sans);letter-spacing:2.2px;margin-top:7px}.session-chip{border:1px solid var(--line);background:transparent;border-radius:30px;padding:9px 16px;display:flex;gap:9px;align-items:center;font-size:.8rem;max-width:55%}.session-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.session-chip .icon{width:16px;height:16px}.eyebrow{display:block;font-size:.7rem;letter-spacing:2.1px;color:var(--brown);font-weight:500}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:550px;gap:40px;padding:35px 26px 32px}.hero-copy h1{font-family:var(--serif);font-size:4.2rem;line-height:1.35;letter-spacing:.1em;margin:25px 0 10px;position:relative}.hero-copy h1 span{color:var(--green)}.title-flower{font-size:3.5rem;font-weight:normal;color:var(--gold);font-family:Georgia,serif;display:inline-block;margin-left:25px;vertical-align:8px}.english-title{font:italic 29px Georgia,serif;letter-spacing:.3px;margin-top:12px}.tagline{font-size:1rem;letter-spacing:2px;margin-top:22px}.hero-note{display:flex;align-items:center;gap:12px;color:var(--brown);font-size:.78rem;margin-top:36px}.tiny-line{height:1px;width:28px;background:var(--gold)}.hero-art{position:relative;padding:10px 26px 30px 10px;max-width:460px;width:100%;justify-self:end}.polaroid{background:#fefbf1;padding:14px 14px 19px;transform:rotate(5deg);box-shadow:5px 14px 24px #303b321c;position:relative;z-index:2}.polaroid:before{content:"";position:absolute;width:90px;height:28px;background:#c9bc986e;top:-8px;left:34%;transform:rotate(-7deg)}.landscape{height:326px;overflow:hidden;position:relative;background:var(--sage)}.landscape>svg{width:100%;height:100%;display:block}.photo-caption{padding:17px 4px 0;font:italic 19px Georgia,serif;color:#59634e;display:flex;justify-content:space-between;align-items:center;gap:10px}.photo-caption span{font:9px var(--sans);letter-spacing:1px;color:var(--brown)}.viewfinder{position:absolute;inset:25px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;color:#faf6e7}.viewfinder span{width:21px;height:21px;border:1px solid currentColor}.viewfinder span:nth-child(1){border-right:0;border-bottom:0}.viewfinder span:nth-child(2){justify-self:end;border-left:0;border-bottom:0}.viewfinder span:nth-child(3){align-self:end;border-right:0;border-top:0}.viewfinder span:nth-child(4){justify-self:end;align-self:end;border-left:0;border-top:0}.viewfinder b{position:absolute;bottom:5px;left:24px;font-size:8px;letter-spacing:2px;font-weight:400}.film-edge{position:absolute;inset:25px 30px 25px 0;background:#4e5a46;transform:rotate(-6deg);border-left:13px dashed var(--cream);border-right:13px dashed var(--cream)}.stamp{position:absolute;bottom:29px;right:0;z-index:3;border:1px solid var(--brown);outline:1px solid var(--brown);outline-offset:4px;border-radius:50%;width:94px;height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:11px/1.3 Georgia,serif;letter-spacing:2px;transform:rotate(-14deg);color:var(--brown);background:#f5f1e8ce}.stamp span{font-size:24px}.art-caption{position:relative;display:block;font-size:.65rem;letter-spacing:2px;color:var(--brown);text-align:center;margin-top:36px}.section-label{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:23px 0;font-size:.9rem;letter-spacing:2px;gap:10px}.section-label>span+span{font-size:.62rem;color:var(--brown);letter-spacing:2px}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mode-card{padding:30px 32px 16px;border:1px solid #cbcdbf;background:#eeeee4;position:relative}.mode-top{display:flex;justify-content:space-between;align-items:center;color:var(--green);gap:14px}.mode-top .icon{width:35px;height:35px}.mode-top span{font-size:.73rem;letter-spacing:1px}.mode-card h2{font-size:2.1rem;letter-spacing:3px;margin:19px 0 12px;display:flex;align-items:center;justify-content:space-between}.mode-card h2>span{font:italic 22px Georgia,serif;color:#7f8c775e;letter-spacing:0}.mode-card>p{color:#626d61;font-size:.85rem;line-height:1.9;min-height:53px}.mode-progress{display:flex;justify-content:space-between;gap:12px;font-size:.72rem;color:var(--green);margin-top:24px;margin-bottom:9px}.progress{height:3px;width:100%;background:#d3d9ca;border-radius:3px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);transition:width .4s ease}.mode-card .wide{margin-top:22px}.secret-mode{background:#eee6da;border:1px solid #d9ccbb}.secret-mode .mode-top{color:var(--brown)}.secret-mode h2>span{color:#90765d66}.secret-teaser{display:flex;align-items:center;gap:13px;margin-top:24px;min-height:29px;font-size:.75rem;color:var(--brown)}.seal-small{font-size:23px;line-height:1;border:1px solid #b49b7270;border-radius:50%;width:30px;height:30px;text-align:center}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--green);background:var(--green);color:#fffdf7;padding:11px 20px;font-size:.9rem;min-height:47px;transition:background .18s,transform .15s;line-height:1.5;letter-spacing:.5px;max-width:100%}.btn:hover:not(:disabled){background:#43573f}.btn .icon{width:19px;height:19px}.btn.secondary{background:transparent;color:var(--green);border-color:#a3ad99}.btn.secondary:hover:not(:disabled){background:#dce5d87d}.secret-mode .secondary{color:#765f48;border-color:#a18d74}.secret-mode .secondary:hover{background:#e5d6c2}.btn.wide{width:100%}.btn.text-btn{border:0;background:transparent;color:var(--green);padding:10px 8px;min-height:44px;font-size:.8rem;letter-spacing:.5px}.btn.text-btn:hover{background:#52664f0b}.mode-card>.text-btn{display:flex;margin:5px auto 0;font-size:.72rem}.btn.danger{background:#835347;border-color:#835347}.danger-text{color:#8b4f42!important}.utility-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;padding:32px 0 5px}.btn.utility{background:transparent;border:0;color:#73766a;padding:10px 0;font-size:.8rem;gap:8px}.utility .icon{width:18px;height:18px}.btn.utility:hover{color:var(--ink);background:transparent}.footer-inner{max-width:1056px;border-top:1px solid var(--line);margin:auto;display:flex;justify-content:space-between;padding:24px 0 calc(28px + env(safe-area-inset-bottom));font-size:.7rem;color:#777e6f;letter-spacing:1px;gap:12px}footer{padding:0 32px}.footer-mark{font-size:.55rem;letter-spacing:1.2px}.page-heading{display:flex;gap:20px;align-items:center;margin:36px 0 28px}.page-heading h1{font:2rem/1.5 var(--serif);margin-top:4px;letter-spacing:2px}.back{background:transparent;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}.back:hover{background:var(--sage)}.page-intro{color:#717869;margin-bottom:27px;font-size:1rem}.narrow{max-width:620px;margin-left:auto;margin-right:auto}.paper{background:#fcfaf3;border:1px solid var(--line);padding:30px;box-shadow:0 3px 14px #303b3205}.centered{text-align:center}.muted{color:#707969}.small{font-size:.8rem;line-height:1.9}.empty{padding:35px 20px;border:1px dashed var(--line);color:#747e6f;text-align:center;font-family:var(--serif)}.badge{display:inline-block;padding:4px 10px;background:#dce5d878;color:var(--green);font-size:.73rem;letter-spacing:.5px;line-height:1.6}.task-card{background:var(--white);padding:28px;border:1px solid #c8cdbc;box-shadow:6px 6px 0 #e2e3d7;position:relative;animation:card-turn .6s ease both;transform-origin:center;backface-visibility:hidden}.task-card:after{content:"";position:absolute;inset:9px;border:1px solid #b49b7230;pointer-events:none}.card-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--brown);font-size:.68rem;letter-spacing:1px;position:relative;z-index:1}.card-meta>.badge{flex-shrink:0}.card-flower{text-align:center;color:var(--green);margin:40px 0 15px}.card-flower .icon{width:42px;height:42px}.task-card h2{text-align:center;margin:12px 0 24px;font-size:2rem;letter-spacing:2px}.task-description{font-size:1.05rem;line-height:2;white-space:pre-wrap}.card-rule{text-align:center;color:#8e9586;font-size:.72rem;margin:36px 0 28px}.actions{display:flex;gap:12px;margin-top:20px;justify-content:center;flex-wrap:wrap}.actions .btn{flex:1;min-width:100px}.actions.subtle{margin-top:7px}.draw-three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:25px}.draw-three .task-card{padding:22px}.draw-three .card-meta{display:block}.draw-three .card-meta .badge{margin-top:10px}.draw-three .card-flower{margin-top:20px}.draw-three .task-card h2{font-size:1.5rem}.draw-three .task-description{font-size:.95rem;min-height:150px}.draw-three .card-rule{margin:25px 0}.draw-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;max-width:900px;margin:20px auto 60px}.draw-controls{max-width:420px}.draw-controls label{display:block;font-size:.85rem;margin:22px 0 8px}.draw-controls>.muted{font-size:.8rem;margin:22px 0}select,input:not([type=checkbox]):not([type=file]),textarea{display:block;width:100%;max-width:100%;background:#fffdf6;border:1px solid #c1c7b6;border-radius:0;padding:11px 13px;font-size:1rem;min-height:46px;line-height:1.5}select{appearance:none;padding-right:35px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%2352664f'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}textarea{resize:vertical;min-height:100px}.segmented{display:flex;border:1px solid #aab59e}.segmented .btn{border:0;background:transparent;color:var(--green);flex:1}.segmented .btn.active{background:var(--green);color:var(--white)}.deck-back{background:var(--green);padding:15px;max-width:320px;aspect-ratio:3/4;box-shadow:7px 8px 0 #d5d9cb,12px 14px 0 #e4e4d8;transform:rotate(4deg);justify-self:center;width:100%}.deck-border{height:100%;border:1px solid #e2e5d066;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8e4d2;position:relative;gap:20px;text-align:center}.deck-border>.icon{height:47px;width:47px}.deck-border>span:not(.deck-bottom){font:26px/1.25 Georgia,serif;letter-spacing:3px}.deck-border i{font-size:30px}.deck-border small{font-size:.6rem;letter-spacing:1px}.deck-bottom{position:absolute;bottom:20px;font-size:.55rem;letter-spacing:1.5px}.drawing{animation:shuffle .5s ease both}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:32px}.stats b{font:2.9rem Georgia,serif;color:var(--green);display:block}.stats span{font-size:.8rem}.category-progress{margin:22px 0}.category-progress>div:first-child{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:9px;gap:15px}.section-title{font-size:1.5rem;margin:35px 0 18px}.section-title small{font:1rem Georgia,serif;color:var(--brown);margin-left:8px}.saved-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}.saved-list article{border-left:2px solid #a8b298;padding:20px;background:#fffdf544}.saved-list h3{font:1.3rem var(--serif);margin:7px 0 10px}.saved-list p{font-size:.9rem;color:#6a7566}.secret-intro{text-align:center}.secret-intro>h2{margin:22px 0 12px}.secret-intro>p{margin:18px 0 25px}.envelope{position:relative;display:block;width:100%;height:205px;max-width:300px;margin:23px auto;background:#e8ddcc;border:1px solid #c9b79c;box-shadow:0 9px 16px #5a463410;overflow:hidden;color:var(--brown)}.envelope:after,.envelope:before{content:"";position:absolute;width:75%;height:100%;bottom:-46%;border:1px solid #b9a586;background:#e8ddcc;transform:rotate(34deg);left:-20%}.envelope:after{left:auto;right:-20%;transform:rotate(-34deg)}.envelope-flap{position:absolute;top:-106px;left:15%;width:70%;height:180px;transform:rotate(45deg);background:#ece2d3;border-right:1px solid #c9b79c;border-bottom:1px solid #c9b79c;z-index:1}.wax{position:absolute;left:50%;top:40%;transform:translate(-50%,-10%);width:48px;height:48px;border-radius:50%;background:#8e7354;color:#e8ddcc;z-index:3;display:grid;place-items:center;font-size:34px;border:3px double #b59e7c;box-shadow:1px 3px 4px #795f4833;line-height:1}.envelope-label{position:absolute;bottom:17px;left:0;right:0;z-index:3;font-size:.75rem;letter-spacing:2px}.envelope.static{height:150px;width:230px;pointer-events:none}.static .envelope-flap{top:-123px}.static .wax{width:40px;height:40px;font-size:27px}.setup-form{text-align:left;margin:25px auto}.setup-form label{display:block;font-size:.85rem;margin:15px 0 7px}.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.setup-form .wide{margin-top:20px}.player-options{display:grid;gap:12px;margin-top:25px}.handoff{padding:46px 32px;text-align:center}.handoff-symbol{border-radius:50%;width:88px;height:88px;background:#e8ddcc80;margin:0 auto 30px;display:grid;place-items:center}.handoff-symbol .icon{width:40px;height:40px;color:var(--brown)}.handoff h2{margin:15px 0 20px}.handoff .wide{margin:32px 0 18px}.private-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px;font-size:.9rem}.private-heading>.btn{flex-shrink:0}.secret-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.secret-card{padding:22px;border:1px solid #d0c3ae;background:#fbf8ef;min-width:0}.secret-card .envelope{height:174px}.secret-content{padding:22px 0;animation:page-in .3s ease}.secret-content h2{font-size:1.7rem;margin:14px 0}.secret-content p{font-size:1rem}.secret-content label{display:block;margin-top:20px;font-size:.8rem}.secret-content textarea{margin-top:8px}.status-label{display:block;font-size:.8rem;margin:18px 0 7px}.handoff-bar{max-width:450px;text-align:center;margin:35px auto}.handoff-bar .btn{margin-top:12px}.reveal-intro{text-align:center;margin:40px 0 25px}.reveal-intro h2{font-size:2rem;margin-top:13px}.reveal-tabs{max-width:620px;margin:0 auto 22px}.reveal-card{min-height:350px}.reveal-card .envelope{margin-top:35px}.revealed-content{padding:30px 0;text-align:center;animation:card-turn .5s ease}.revealed-content h2{font-size:2rem;margin:20px 0}.revealed-content p{margin:20px 0}.custom-note{padding:15px;background:#e8ddcc66;white-space:pre-wrap}.summary-grid{display:flex;justify-content:center;gap:25px;margin:35px auto}.summary{background:#e4e8dc66;flex:1;max-width:370px;padding:25px;text-align:center}.summary b{font:3rem Georgia,serif;color:var(--green)}.summary b small{font-size:1.3rem;color:#8b927e}.summary p{font-size:.8rem}.summary .small{display:block;margin-top:10px;font-size:.73rem}.archive-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:15px}.file-label{cursor:pointer;position:relative;overflow:hidden}.file-label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.file-label:focus-within{outline:3px solid var(--brown);outline-offset:4px}.archive-list{display:grid;gap:16px;margin:28px 0}.archive-item{display:flex;justify-content:space-between;gap:20px;align-items:center}.archive-item h2{margin:8px 0}.archive-item p{font-size:.85rem;color:#6b7567}.archive-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.setting-row{display:flex;justify-content:space-between;gap:25px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}.setting-row label span{display:block;font-size:.78rem;color:#7b8272}.setting-row input{width:22px;height:22px;accent-color:var(--green);flex-shrink:0}.setting-row+p{margin-top:25px;font-size:.9rem}.installation{border-top:1px solid var(--line);padding-top:23px;margin-top:25px}.installation h3{font:1.3rem var(--serif);margin-bottom:12px}.installation p{font-size:.85rem;line-height:2}.rules-list{padding-left:23px;margin:18px 0 0}.rules-list li{padding:7px 0 7px 5px;font-size:.95rem}.rules-list li::marker{color:var(--brown);font:italic 1.1rem Georgia,serif}.consent{border-top:1px solid var(--line);margin-top:35px;padding:30px 0}.consent h2{margin-bottom:16px}.consent p{color:#6b7566;font-size:.9rem}.source-rules{font-size:.85rem;line-height:1.9}.source-rules summary{cursor:pointer;min-height:30px}.source-rules h3{margin:24px 0 10px}.source-rules p{margin-top:12px}.about{padding:40px}.about-logo{font:italic 4rem Georgia,serif;text-align:center;margin:15px 0 40px}.about-logo span{display:block;font:italic 1.1rem Georgia,serif;margin-top:10px}.about h2{font-size:1.5rem;margin:25px 0}.about p{font-size:.95rem;margin:20px 0}.about .eyebrow{margin-top:35px;font-size:.62rem}.notice{padding:15px 20px;border:1px solid #b49b72;background:#ece0c880;font-size:.85rem;margin:20px 0;color:#6b5034}.skip-link{position:fixed;top:-100px;left:20px;background:var(--green);color:white;z-index:200;padding:10px 20px}.skip-link:focus{top:10px}#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,15px);background:#303b32;color:var(--cream);border-radius:3px;padding:14px 22px;z-index:150;font-size:.85rem;max-width:min(90vw,550px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 20px #303b3229}#toast.show{opacity:1;transform:translate(-50%,0)}dialog{border:1px solid #b5baa7;background:var(--cream);color:var(--ink);padding:32px;max-width:480px;width:calc(100% - 32px);max-height:85dvh;overflow:auto;box-shadow:0 12px 60px #303b3233}dialog::backdrop{background:#303b3273;backdrop-filter:blur(4px)}dialog h2{margin:12px 0 18px;font-size:1.7rem}dialog p{font-size:.9rem;color:#65715f}dialog label{display:block;font-size:.85rem;margin:17px 0 7px}dialog .actions{margin-top:28px}dialog .eyebrow{font-size:.64rem}noscript{display:block;padding:30px;text-align:center;color:#835347}
+@keyframes page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes card-turn{0%{opacity:0;transform:perspective(1000px) rotateY(75deg)}100%{opacity:1;transform:perspective(1000px) rotateY(0)}}@keyframes shuffle{0%,100%{transform:rotate(4deg)}20%{transform:rotate(-5deg) translateX(-7px)}40%{transform:rotate(7deg) translateX(6px)}70%{transform:perspective(700px) rotateY(50deg)}}
+@media(min-width:1400px){.hero{min-height:590px}.hero-art{max-width:460px}.landscape{height:350px}}
+@media(max-width:850px){.hero{gap:20px;padding-left:5px;padding-right:5px;min-height:480px}.hero-copy h1{font-size:3.2rem}.hero .eyebrow{font-size:.57rem;letter-spacing:1.5px}.hero-art{padding-right:15px}.landscape{height:280px}.photo-caption{font-size:15px}.photo-caption span{font-size:8px}.hero-note{font-size:.7rem}.tagline{font-size:.9rem;letter-spacing:1px}.mode-card{padding:25px 23px 15px}.mode-card>p{font-size:.8rem}.mode-card h2{font-size:1.9rem}.mode-top span{font-size:.65rem}.secret-grid{grid-template-columns:1fr}.secret-card{max-width:620px;width:100%;margin:auto}.secret-content{padding:25px 15px}.secret-card .envelope{height:190px}.draw-three{grid-template-columns:1fr}.draw-three .task-description{min-height:auto}.draw-three .card-meta{display:flex}.draw-three .card-meta .badge{margin-top:0}.draw-three .card-rule{margin:24px 0}.draw-layout{gap:40px}.deck-back{max-width:250px}.archive-item{align-items:flex-start}.archive-actions{flex-direction:column;align-items:stretch}}
+@media(max-width:600px){header{padding-left:22px;padding-right:22px}.topbar{height:85px}.wordmark{font-size:34px}.wordmark span{font-size:8px;letter-spacing:1.6px}.session-chip{padding:7px 11px;font-size:.7rem;gap:6px}.session-chip .icon{width:14px}main{padding:0 22px 25px}.hero{grid-template-columns:1fr 1fr;gap:0;min-height:390px;padding:24px 0 18px}.hero-copy{position:relative;z-index:4;width:210px}.hero .eyebrow{font-size:.49rem;letter-spacing:1px;white-space:nowrap}.hero-copy h1{font-size:2.48rem;letter-spacing:.04em;line-height:1.45;margin-top:20px;margin-bottom:12px}.title-flower{font-size:2rem;margin-left:16px;vertical-align:5px}.english-title{font-size:21px;margin-top:9px;white-space:nowrap}.tagline{font-size:.75rem;letter-spacing:0;margin-top:17px;white-space:nowrap}.hero-note{font-size:.59rem;margin-top:28px;gap:6px;white-space:nowrap}.tiny-line{width:15px}.hero-art{width:205px;max-width:none;justify-self:end;padding:0 6px 15px 0;transform:translate(11px,-1px)}.polaroid{padding:7px 7px 13px;transform:rotate(7deg)}.landscape{height:218px}.photo-caption{font-size:12px;padding:11px 0 0;display:block;text-align:center;white-space:nowrap}.photo-caption span{display:none}.polaroid:before{width:58px;height:20px;top:-7px}.stamp{height:61px;width:61px;bottom:9px;right:-4px;font-size:7px;letter-spacing:1px;outline-offset:3px}.stamp span{font-size:17px}.art-caption{font-size:.48rem;letter-spacing:.3px;margin-top:24px;max-width:180px}.film-edge{inset:5px 10px 20px -5px;border-left-width:7px;border-right-width:7px}.viewfinder{inset:14px}.viewfinder span{width:13px;height:13px}.viewfinder b{font-size:5px;letter-spacing:1px;left:15px;bottom:2px}.section-label{font-size:.8rem;letter-spacing:1px;padding:19px 0}.section-label>span+span{font-size:.48rem;letter-spacing:.6px}.mode-grid{grid-template-columns:1fr;gap:18px}.mode-card{padding:24px 24px 14px}.mode-top span{font-size:.68rem}.mode-top .icon{width:30px;height:30px}.mode-card h2{font-size:1.85rem;margin-top:15px;margin-bottom:11px}.mode-card>p{font-size:.8rem;min-height:0}.mode-progress{margin-top:21px;font-size:.7rem}.mode-card .wide{margin-top:20px}.secret-teaser{margin-top:20px}.secret-mode{padding-bottom:25px}.utility-nav{gap:0;display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0 0}.btn.utility{display:flex;flex-direction:column;gap:7px;font-size:.68rem;padding:12px 0}.utility .icon{width:21px;height:21px}footer{padding:0 22px}.footer-inner{padding-top:21px;flex-direction:column;align-items:center;gap:8px;font-size:.67rem}.footer-mark{font-size:.5rem}.page-heading{gap:12px;margin:28px 0 25px}.page-heading h1{font-size:1.6rem;letter-spacing:1px}.eyebrow{font-size:.59rem;letter-spacing:1.4px}.back{height:37px;width:37px}.back .icon{height:20px;width:20px}.page-intro{font-size:.9rem;margin-bottom:24px}.paper{padding:24px 21px}.task-card{padding:25px 23px}.card-meta{font-size:.6rem;letter-spacing:.5px;gap:6px}.badge{font-size:.68rem;padding:4px 8px}.task-card h2{font-size:1.8rem}.card-flower{margin-top:35px}.task-description{font-size:1rem}.task-card .card-rule{font-size:.66rem;margin-top:28px}.actions{gap:8px}.actions .btn{padding:11px 12px;min-width:90px;font-size:.85rem}.draw-layout{grid-template-columns:1fr;gap:35px;margin-bottom:40px}.draw-controls{max-width:none}.draw-controls .page-intro{margin-bottom:10px}.deck-back{grid-row:1;max-width:170px;margin:10px 0 12px;padding:10px}.deck-border{gap:12px}.deck-border>.icon{height:30px;width:30px}.deck-border>span:not(.deck-bottom){font-size:17px;letter-spacing:2px}.deck-border i{font-size:20px}.deck-border small{font-size:.4rem}.deck-bottom{font-size:.35rem;bottom:13px;letter-spacing:1px}.draw-controls label{margin-top:17px}.draw-controls>.muted{margin:20px 0}.stats b{font-size:2.3rem}.stats span{font-size:.7rem}.stats{margin-bottom:25px}.category-progress>div:first-child{font-size:.8rem}.saved-list{grid-template-columns:1fr}.field-pair{gap:12px}.setup-form{padding:18px}.setup-form label{font-size:.8rem}.setup-form .field-pair label{min-width:0}.secret-intro>h2{font-size:1.5rem}.secret-intro>p{font-size:.9rem}.secret-intro .actions{flex-direction:column}.handoff{padding:35px 22px}.handoff h2{font-size:1.6rem}.handoff p{font-size:.9rem}.private-heading{gap:10px;font-size:.8rem}.private-heading .btn{font-size:.75rem;padding:9px 12px;min-height:44px}.secret-card{padding:22px}.secret-content{padding:24px 0}.secret-content h2{font-size:1.7rem}.handoff-bar p{font-size:.9rem}.reveal-intro h2{font-size:1.7rem}.reveal-intro .eyebrow{font-size:.65rem;letter-spacing:.7px}.reveal-card{padding:25px 20px}.revealed-content h2{font-size:1.8rem}.summary-grid{gap:12px}.summary{padding:20px 10px}.summary h3{font-size:1rem}.summary b{font-size:2.6rem}.summary .small{font-size:.65rem}.archive-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.archive-tools>.btn:first-child{grid-column:1/-1}.archive-tools>.btn{font-size:.8rem;padding:10px}.archive-item{padding:24px 20px;display:block}.archive-item h2{font-size:1.5rem}.archive-actions{margin-top:16px;flex-direction:row;justify-content:flex-start;gap:3px}.archive-actions .btn{font-size:.75rem;padding:10px 12px}.rules-list li{font-size:.9rem}.source-rules{padding:22px 18px}.about{padding:30px 23px}.about h2{font-size:1.4rem}.about-logo{font-size:3.5rem}.notice{padding:13px 16px;font-size:.8rem}dialog{padding:27px 22px}dialog h2{font-size:1.5rem}#toast{font-size:.8rem;padding:13px 18px}}
+@media(max-width:375px){main{padding-left:18px;padding-right:18px}header,footer{padding-left:18px;padding-right:18px}.hero-copy h1{font-size:2.3rem}.hero-art{width:179px;transform:translate(7px,-4px)}.landscape{height:201px}.hero-copy{width:197px}.hero{min-height:365px}.hero-note{font-size:.55rem}.mode-card{padding-left:21px;padding-right:21px}.section-label>span+span{font-size:.44rem}.card-meta{flex-wrap:wrap}}
+/* Keep the editorial cover inside even the narrowest phone viewport. */
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,58%) minmax(0,42%);min-height:370px}.hero-copy{width:auto;min-width:0}.hero-copy h1{font-size:clamp(2rem,9.8vw,2.6rem);letter-spacing:0;white-space:nowrap}.hero-art{width:100%;max-width:158px;min-width:0;transform:none;padding:0 0 15px;justify-self:end}.polaroid{transform:rotate(4deg)}.landscape{height:214px}.film-edge{inset:5px 3px 20px -6px}.art-caption{display:none}.stamp{right:-1px;bottom:-5px}.photo-caption{font-size:10px}.hero-note{font-size:.58rem}.mode-card>p{font-size:1rem}.mode-top span{font-size:.8rem}.mode-progress{font-size:.8rem}.secret-teaser{font-size:.8rem}.utility .icon{width:23px;height:23px}.btn.utility{font-size:.8rem}.mode-card>.text-btn{font-size:.8rem}.card-meta{font-size:.75rem}.badge{font-size:.8rem}.small{font-size:.875rem}.page-intro{font-size:1rem}.archive-item p{font-size:.95rem}.saved-list p{font-size:1rem}.mode-card{padding-top:25px;padding-bottom:18px}.secret-mode{padding-bottom:26px}.footer-inner{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.hero-copy h1{font-size:clamp(2rem,9.1vw,2.45rem)}}
+.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media print{header,footer,.btn,.utility-nav,#toast{display:none!important}.hero-art{display:none}.hero{display:block;min-height:0}.hero-copy h1{font-size:2rem}body:before{display:none}}
+.hero-copy .brand-title{display:flex;align-items:center;font:italic clamp(5rem,9vw,7rem)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:var(--green);margin:25px 0 22px;white-space:nowrap}
+.brand-title .title-flower{font-size:.37em;margin-left:.55em;line-height:1;font-style:normal}
+@media(max-width:600px){.hero-copy .brand-title{font-size:clamp(3.4rem,15vw,4.5rem);margin:28px 0 22px}.brand-title .title-flower{font-size:.4em;margin-left:.45em}}
+
+</style>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="header"></header>
+  <main id="main" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript>请在浏览器中启用 JavaScript，游戏需要它来抽卡与保存本地进度。</noscript>
+  <script>
+/* Generated from original Word documents. Do not edit by hand. */
+window.BF_DATA = {
+  "photo": [
+    {
+      "id": "photo-01",
+      "number": 1,
+      "title": "物品成精",
+      "description": "找一件看起来有五官的物品，拍出它此刻的情绪，再为它配一句台词。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-02",
+      "number": 2,
+      "title": "逃犯通缉令",
+      "description": "选一件无辜小物，拍成通缉海报的主角，为它编造一条离谱罪名。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-03",
+      "number": 3,
+      "title": "史上最差广告",
+      "description": "给一件平平无奇的物品拍广告大片，配上一个夸张到不可信的卖点。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-04",
+      "number": 4,
+      "title": "人类迷惑现场",
+      "description": "找到一处令人疑惑的物品摆放或标识，用照片和标题提出你的疑问。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-05",
+      "number": 5,
+      "title": "禁止正常使用",
+      "description": "用构图把一种物品伪装成另一种用途，不实际破坏或挪动公共物品。让对方猜它变成了什么。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-06",
+      "number": 6,
+      "title": "老板不在家",
+      "description": "找一个空位或空摊位，拍成某位神秘老板刚刚离开的现场，猜他经营什么。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-07",
+      "number": 7,
+      "title": "物种大发现",
+      "description": "把树皮、石头或云朵拍成一种从未被发现的生物，并给它起学名。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-08",
+      "number": 8,
+      "title": "最没用的发明",
+      "description": "用两件随身物品搭出一个毫无用处的发明，拍产品照并向对方推销。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-09",
+      "number": 9,
+      "title": "反差担当",
+      "description": "把一件很可爱的东西拍得威严，或把很严肃的东西拍得可爱。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-10",
+      "number": 10,
+      "title": "今日新闻头条",
+      "description": "用身边的小事拍一张新闻现场图，给它写一个耸人听闻但明显是玩笑的标题。",
+      "category": "城市有病",
+      "special": false
+    },
+    {
+      "id": "photo-11",
+      "number": 11,
+      "title": "巨人入侵",
+      "description": "利用远近透视，让手指、鞋子或小物看起来比建筑更巨大。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-12",
+      "number": 12,
+      "title": "重力失效",
+      "description": "旋转手机或画面方向，拍出仿佛物体正在倒挂或横向生长的照片。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-13",
+      "number": 13,
+      "title": "偷走太阳",
+      "description": "用手势或物品与光源错位，制造把太阳、灯光或光斑装起来的错觉。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-14",
+      "number": 14,
+      "title": "世界只有一种颜色",
+      "description": "抽取一种颜色，拍一张尽量只由这种色系构成的画面。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-15",
+      "number": 15,
+      "title": "一毫米的世界",
+      "description": "靠近拍一个纹理细节，禁止露出完整物体，让对方猜原物。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-16",
+      "number": 16,
+      "title": "天然相框",
+      "description": "用门洞、树枝或随身物品围出画框，把一个意想不到的主体框进去。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-17",
+      "number": 17,
+      "title": "影子叛变",
+      "description": "通过光线和手势，让影子表现出与真实物体不同的形状或身份。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-18",
+      "number": 18,
+      "title": "倒影才是真的",
+      "description": "只拍水面、镜面或玻璃中的倒影，让观众误以为那是现实。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-19",
+      "number": 19,
+      "title": "拼接地平线",
+      "description": "各自拍一个画面边缘有线条的场景，拼在一起，让两张照片的线条接上。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-20",
+      "number": 20,
+      "title": "禁止对焦",
+      "description": "故意用虚焦、运动模糊或遮挡表现速度、梦境或混乱，让对方猜主题。",
+      "category": "镜头魔法",
+      "special": false
+    },
+    {
+      "id": "photo-21",
+      "number": 21,
+      "title": "字母猎人",
+      "description": "三分钟内寻找形状像自己姓名首字母的物体，不准直接拍印刷字母。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-22",
+      "number": 22,
+      "title": "三角密令",
+      "description": "三分钟内找到三个不同种类的三角形，把它们拍成三联图。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-23",
+      "number": 23,
+      "title": "数字接龙",
+      "description": "一人说一个两位数，另一人寻找自然出现的两个对应数字并拍下，随后交换。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-24",
+      "number": 24,
+      "title": "颜值最低的宝藏",
+      "description": "两分钟内寻找一件不起眼的东西，把它拍到足以成为展览封面。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-25",
+      "number": 25,
+      "title": "颜色宾果",
+      "description": "从红、黄、蓝、绿中任选三色，寻找同时包含三种颜色的单个画面。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-26",
+      "number": 26,
+      "title": "十步之内",
+      "description": "选定起点，只能在十步范围内取景，各自拍一张自认为最精彩的照片。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-27",
+      "number": 27,
+      "title": "寻找不存在的动物",
+      "description": "寻找一个长得像某种动物却不是动物的物品或场景，限时三分钟。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-28",
+      "number": 28,
+      "title": "城市密码",
+      "description": "在周围寻找三个文字片段，分别拍照，再把它们组合成一句有趣的话。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-29",
+      "number": 29,
+      "title": "价格猜猜乐",
+      "description": "各自找一件有明码标价的商品，只拍商品不拍价格，让对方猜，公布答案后交换。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-30",
+      "number": 30,
+      "title": "最后十秒",
+      "description": "设定一分钟倒计时，前五十秒只能观察，最后十秒只能按一次快门。",
+      "category": "限时寻宝",
+      "special": false
+    },
+    {
+      "id": "photo-31",
+      "number": 31,
+      "title": "离谱电影海报",
+      "description": "一人随口给出电影名，另一人用现有场景拍海报；交换角色再来一次。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-32",
+      "number": 32,
+      "title": "案发现场",
+      "description": "用随身物品布置一个无害的虚构谜案，只拍现场，让对方推理发生了什么。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-33",
+      "number": 33,
+      "title": "三格漫画",
+      "description": "拍三张连续照片，必须有开端、意外和反转，不需要露脸。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-34",
+      "number": 34,
+      "title": "末日幸存者",
+      "description": "从身边选三样物品拍成末日生存装备，讲出它们离谱但合理的用途。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-35",
+      "number": 35,
+      "title": "外星游客",
+      "description": "假装第一次来到地球，把一个日常物品拍成外星考察报告的配图。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-36",
+      "number": 36,
+      "title": "无声表情包",
+      "description": "用自己或经同意的对方的动作拍一张表情包，随后互相配最不搭的文字。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-37",
+      "number": 37,
+      "title": "十年后的考古",
+      "description": "拍下今天的某件普通用品，假装是未来博物馆的文物，写一句展签。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-38",
+      "number": 38,
+      "title": "剧情急转弯",
+      "description": "一人拍一张看起来很浪漫的开场，另一人用下一张照片把它变成喜剧。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-39",
+      "number": 39,
+      "title": "匿名主角",
+      "description": "不拍脸，只用背影、鞋子或道具塑造一个虚构角色，让对方猜职业和性格。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-40",
+      "number": 40,
+      "title": "悬疑片最后一帧",
+      "description": "拍一个有悬念的结尾画面，让对方编出此前五分钟的剧情。",
+      "category": "电影没有剧本",
+      "special": false
+    },
+    {
+      "id": "photo-41",
+      "number": 41,
+      "title": "盲选礼物",
+      "description": "各自拍一件假如不考虑价格会送给对方的小礼物，不需要实际购买。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-42",
+      "number": 42,
+      "title": "我的今日头像",
+      "description": "各自拍一张代表自己今天状态的照片，让对方猜你的心情。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-43",
+      "number": 43,
+      "title": "五秒钟心动审美",
+      "description": "各自快速选一个最吸引自己的画面拍下，交换后猜对方喜欢它的哪个细节。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-44",
+      "number": 44,
+      "title": "如果你是一家店",
+      "description": "拍一家店的外观或一件商品，用它比喻对方的性格，再说出理由。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-45",
+      "number": 45,
+      "title": "童年交换机",
+      "description": "拍一件能联想到童年故事的东西，交换照片后讲一段对方不知道的童年往事。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-46",
+      "number": 46,
+      "title": "二选一人生",
+      "description": "各自拍两样代表不同生活方式的事物，比如热闹与安静，让对方猜自己选哪一个。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-47",
+      "number": 47,
+      "title": "专属超能力",
+      "description": "寻找一个物品代表对方的一项隐藏技能或优点，拍下并让对方猜。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-48",
+      "number": 48,
+      "title": "异口同声",
+      "description": "同时听到同一个词（如自由），分开取景，回来比较两张照片的相似与不同。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-49",
+      "number": 49,
+      "title": "隐藏的坏习惯",
+      "description": "用一个物品隐喻自己的一个无伤大雅的小毛病，让对方猜答案。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-50",
+      "number": 50,
+      "title": "我猜你会按快门",
+      "description": "各自拍一个场景，预测对方如果经过这里会不会拍；交换后验证理由。",
+      "category": "你的脑袋里有什么",
+      "special": false
+    },
+    {
+      "id": "photo-51",
+      "number": 51,
+      "title": "遥控摄影师",
+      "description": "一人只能口头指挥取景，另一人负责拍摄；完成后交换角色。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-52",
+      "number": 52,
+      "title": "左右半球",
+      "description": "各自拍半个图案或半个字，将照片并排拼成一个完整图形。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-53",
+      "number": 53,
+      "title": "隔空接力",
+      "description": "第一张中一人把虚构物品抛出画面，第二张由另一人从相应方向接住。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-54",
+      "number": 54,
+      "title": "导演与替身",
+      "description": "一人摆出有趣姿势，另一人用物品或影子模仿并拍摄，再互换。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-55",
+      "number": 55,
+      "title": "无声指挥部",
+      "description": "约定一个安全拍摄区域，双方只能用手势沟通，合作完成一张指定主题的照片。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-56",
+      "number": 56,
+      "title": "双人定格动画",
+      "description": "用一个小物拍五张连续位置变化的照片，两人轮流移动，创造微型动画故事。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-57",
+      "number": 57,
+      "title": "构图交换券",
+      "description": "一人选主体，另一人选拍摄角度，第一人按快门；下一张交换分工。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-58",
+      "number": 58,
+      "title": "同框不见面",
+      "description": "两人分别拍下自己的局部或随身物品，用双图拼出像在同一个画面中的互动。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-59",
+      "number": 59,
+      "title": "接龙不许说话",
+      "description": "一人拍一张照片，另一人只看照片不听解释，用下一张照片接上它的颜色或意象，共四张。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-60",
+      "number": 60,
+      "title": "一次快门的默契",
+      "description": "两人一起设计构图和动作，只允许正式拍一次；无论成品如何都保留。",
+      "category": "两人份的脑洞",
+      "special": false
+    },
+    {
+      "id": "photo-61",
+      "number": 61,
+      "title": "你没注意的风景",
+      "description": "拍一处对方刚刚经过却没有留意的细节，分享自己为什么想让对方看到。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-62",
+      "number": 62,
+      "title": "今天的配色",
+      "description": "寻找两种能代表你们今天状态的颜色，让它们在同一张照片里出现。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-63",
+      "number": 63,
+      "title": "五年后的周末",
+      "description": "拍一处自己想在五年后周末度过时间的场景，分享想象中的生活，不必涉及两人的关系。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-64",
+      "number": 64,
+      "title": "没有寄出的明信片",
+      "description": "各自拍一张适合做明信片的风景，写一句想送给今天同行者的话，可选择不公开。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-65",
+      "number": 65,
+      "title": "我喜欢的一个细节",
+      "description": "拍下一个能代表对方某个让你欣赏的细节的物件或场景，不必拍本人。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-66",
+      "number": 66,
+      "title": "无人的双人座",
+      "description": "找一处能容纳两个人的地方拍下，分别说自己会想在这里做什么。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-67",
+      "number": 67,
+      "title": "今天的专属暗号",
+      "description": "从当天经历中挑一个只有你们懂的梗，用一张照片记录它，并起个代号。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-68",
+      "number": 68,
+      "title": "照片里的声音",
+      "description": "拍一个让自己想到今天某段笑声、对话或环境声音的画面，告诉对方是哪一刻。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-69",
+      "number": 69,
+      "title": "时光胶囊",
+      "description": "各自选一个能代表今天的画面，写下十个字以内的注释，约定以后有机会再看。",
+      "category": "留白的那一页",
+      "special": false
+    },
+    {
+      "id": "photo-70",
+      "number": 70,
+      "title": "下一集预告",
+      "description": "拍下一个以后想尝试的活动、地点或小物，作为下一次见面可选的灵感，而不是必须兑现的约定。",
+      "category": "留白的那一页",
+      "special": false
+    }
+  ],
+  "secret": [
+    {
+      "id": "secret-01",
+      "number": 1,
+      "title": "十万个为什么",
+      "description": "让对方主动问你三次“为什么”。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-02",
+      "number": 2,
+      "title": "荒谬主义",
+      "description": "让对方说出“你有病吧”或类似的玩笑话；不故意冒犯。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-03",
+      "number": 3,
+      "title": "复读机",
+      "description": "让对方在不同时间说出同一个词三次。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-04",
+      "number": 4,
+      "title": "回忆杀",
+      "description": "让对方主动讲起一件童年的趣事。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-05",
+      "number": 5,
+      "title": "时间错觉",
+      "description": "让对方主动说出“时间过得好快”。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-06",
+      "number": 6,
+      "title": "天生喜剧人",
+      "description": "让对方笑到暂时说不出话。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-07",
+      "number": 7,
+      "title": "好奇心",
+      "description": "让对方主动追问一个你故意没讲完的故事。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-08",
+      "number": 8,
+      "title": "人类本质",
+      "description": "让对方说出“我也是”三次。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-09",
+      "number": 9,
+      "title": "意料之外",
+      "description": "让对方说出“没想到你还会这个”或类似的话。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-10",
+      "number": 10,
+      "title": "强词夺理",
+      "description": "通过一本正经的胡说八道，让对方反驳你三次。",
+      "category": "语言陷阱",
+      "special": false
+    },
+    {
+      "id": "secret-11",
+      "number": 11,
+      "title": "专属摄影师",
+      "description": "让对方主动提出给你拍一张照片。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-12",
+      "number": 12,
+      "title": "人形导航",
+      "description": "让对方主动决定接下来往哪里走。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-13",
+      "number": 13,
+      "title": "模仿大师",
+      "description": "让对方不自觉地模仿你的一个动作。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-14",
+      "number": 14,
+      "title": "临时老师",
+      "description": "让对方主动教会你一件小事。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-15",
+      "number": 15,
+      "title": "点歌台",
+      "description": "让对方主动给你推荐一首歌。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-16",
+      "number": 16,
+      "title": "审美顾问",
+      "description": "让对方主动为你挑选一样东西，不必购买。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-17",
+      "number": 17,
+      "title": "人间导游",
+      "description": "让对方主动向你介绍一个地方或物品。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-18",
+      "number": 18,
+      "title": "灵魂画师",
+      "description": "让对方自愿为你画一个简笔画。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-19",
+      "number": 19,
+      "title": "命名权",
+      "description": "让对方为一个普通物品起一个奇怪的名字。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-20",
+      "number": 20,
+      "title": "意外加戏",
+      "description": "让对方主动提出一个游戏规则之外的新玩法。",
+      "category": "行为诱导",
+      "special": false
+    },
+    {
+      "id": "secret-21",
+      "number": 21,
+      "title": "植入式广告",
+      "description": "在不同的话题中自然地使用“土豆”三次。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-22",
+      "number": 22,
+      "title": "影子特工",
+      "description": "在三张摄影作品中悄悄加入自己的影子。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-23",
+      "number": 23,
+      "title": "人形时钟",
+      "description": "在不直接询问时间的情况下，让对方告诉你现在几点。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-24",
+      "number": 24,
+      "title": "隐形水印",
+      "description": "让一个相同的小物件出现在三张不同的摄影作品中。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-25",
+      "number": 25,
+      "title": "颜色密谋",
+      "description": "在不同话题中自然提到五种不同的颜色。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-26",
+      "number": 26,
+      "title": "角色扮演",
+      "description": "找机会分别以诗人、哲学家、新闻记者的口吻说一句话。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-27",
+      "number": 27,
+      "title": "数字密码",
+      "description": "将自己的幸运数字藏进一张摄影作品中。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-28",
+      "number": 28,
+      "title": "人间复刻",
+      "description": "复刻对方之前做过的三个不同动作。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-29",
+      "number": 29,
+      "title": "词语走私犯",
+      "description": "将三个毫不相关的词自然地融入同一段对话。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-30",
+      "number": 30,
+      "title": "隐藏连续剧",
+      "description": "让三张看似独立的摄影作品能够拼成一个完整故事。",
+      "category": "秘密行动",
+      "special": false
+    },
+    {
+      "id": "secret-31",
+      "number": 31,
+      "title": "记忆有声",
+      "description": "自然地提起三件你们以前共同经历的小事。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-32",
+      "number": 32,
+      "title": "专属代号",
+      "description": "在聊天中共同创造一个只有你们懂的词语。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-33",
+      "number": 33,
+      "title": "另一双眼睛",
+      "description": "让对方用三个词形容你。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-34",
+      "number": 34,
+      "title": "不谋而合",
+      "description": "找到一个此前没有发现的共同爱好。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-35",
+      "number": 35,
+      "title": "平行人生",
+      "description": "让对方描述自己理想中的一天。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-36",
+      "number": 36,
+      "title": "未寄出的信",
+      "description": "在一张摄影作品中藏入一句想对对方说的话。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-37",
+      "number": 37,
+      "title": "人间夸夸机",
+      "description": "在不同场合真诚地夸赞对方三个不同的优点。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-38",
+      "number": 38,
+      "title": "偏爱有迹",
+      "description": "根据以前聊天的记忆，找到一样对方可能喜欢的东西。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-39",
+      "number": 39,
+      "title": "今日限定",
+      "description": "创造一个只属于今天的有趣梗。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-40",
+      "number": 40,
+      "title": "下回分解",
+      "description": "在自然聊天中发现一件双方都想在未来尝试的事情。",
+      "category": "隐晦浪漫",
+      "special": false
+    },
+    {
+      "id": "secret-41",
+      "number": 41,
+      "title": "空白特工",
+      "description": "你没有普通任务，但要让对方以为你正在执行任务。被错误指认一次即完成。",
+      "category": "真假任务卡",
+      "special": true
+    },
+    {
+      "id": "secret-42",
+      "number": 42,
+      "title": "烟雾弹",
+      "description": "故意做出三个无伤大雅的奇怪行为，误导对方的判断。",
+      "category": "真假任务卡",
+      "special": true
+    },
+    {
+      "id": "secret-43",
+      "number": 43,
+      "title": "双面间谍",
+      "description": "成功猜出对方的一项秘密任务。",
+      "category": "真假任务卡",
+      "special": true
+    },
+    {
+      "id": "secret-44",
+      "number": 44,
+      "title": "反侦察",
+      "description": "让对方错误地指认你的一项秘密任务。",
+      "category": "真假任务卡",
+      "special": true
+    },
+    {
+      "id": "secret-45",
+      "number": 45,
+      "title": "自由编剧",
+      "description": "自行写下一道合理的秘密任务，遵守通用规则，结束时公开。",
+      "category": "真假任务卡",
+      "special": true
+    }
+  ],
+  "photoCategories": [
+    {
+      "name": "城市有病",
+      "description": "观察与搞怪  |  把普通的一天拍成荒诞喜剧。"
+    },
+    {
+      "name": "镜头魔法",
+      "description": "构图与视觉实验  |  不靠贵设备，靠脑洞制造错觉。"
+    },
+    {
+      "name": "限时寻宝",
+      "description": "速度与探索  |  在原地附近寻找答案，不必跑远。"
+    },
+    {
+      "name": "电影没有剧本",
+      "description": "表演与叙事  |  一张照片就是一场小戏。"
+    },
+    {
+      "name": "你的脑袋里有什么",
+      "description": "竞猜与了解  |  答案不同也有趣，重点是解释为什么。"
+    },
+    {
+      "name": "两人份的脑洞",
+      "description": "合作与默契  |  两部手机也能拍成同一件作品。"
+    },
+    {
+      "name": "留白的那一页",
+      "description": "轻微暧昧与纪念  |  不要求表白，让情绪自然发生。"
+    }
+  ],
+  "secretCategories": [
+    {
+      "name": "语言陷阱",
+      "description": "自然聊天中的小小挑战。"
+    },
+    {
+      "name": "行为诱导",
+      "description": "让互动自然发生，不强迫对方。"
+    },
+    {
+      "name": "秘密行动",
+      "description": "考验自己的脑洞、演技和隐蔽程度。"
+    },
+    {
+      "name": "隐晦浪漫",
+      "description": "留一点温柔，不强求亲密互动。"
+    },
+    {
+      "name": "真假任务卡",
+      "description": "混入普通卡组，让猜测变得更有趣。"
+    }
+  ],
+  "sources": {
+    "photo": {
+      "sourceParagraphs": [
+        "PHOTO DATE  /  70 MISSIONS",
+        "取景框里的我们",
+        "70 道双人命题摄影挑战",
+        "同一个世界，两种取景方式。",
+        "怎么玩",
+        "抽题  从 01—70 任意抽号，建议每次约会玩 8—12 题；也可以按主题选题。",
+        "开拍  普通题各拍一张，合作题一起完成。通常限时 3—5 分钟，多图任务可适当延长。",
+        "揭晓  同时展示照片，各用一句话解释。竞猜题先猜再揭晓，搞怪题比谁更有创意。",
+        "计分（可选）  每人有 3 张“今日最佳”票，投给对方的不同作品；合作题完成就各得 1 分。",
+        "自由跳过  任何一方均可无条件跳题。拍人、分享或公开照片先取得同意；不打扰陌生人。",
+        "七个主题 · 每个主题 10 道",
+        "01—10   城市有病  /  观察与搞怪",
+        "11—20   镜头魔法  /  构图与视觉实验",
+        "21—30   限时寻宝  /  速度与探索",
+        "31—40   电影没有剧本  /  表演与叙事",
+        "41—50   你的脑袋里有什么  /  竞猜与了解",
+        "51—60   两人份的脑洞  /  合作与默契",
+        "61—70   留白的那一页  /  轻微暧昧与纪念",
+        "可以直接在手机上翻阅，也可以打印后沿卡片边缘剪开抽取。",
+        "CHAPTER 01   /   01—10",
+        "城市有病",
+        "观察与搞怪  |  把普通的一天拍成荒诞喜剧。",
+        "CHAPTER 02   /   11—20",
+        "镜头魔法",
+        "构图与视觉实验  |  不靠贵设备，靠脑洞制造错觉。",
+        "CHAPTER 03   /   21—30",
+        "限时寻宝",
+        "速度与探索  |  在原地附近寻找答案，不必跑远。",
+        "CHAPTER 04   /   31—40",
+        "电影没有剧本",
+        "表演与叙事  |  一张照片就是一场小戏。",
+        "CHAPTER 05   /   41—50",
+        "你的脑袋里有什么",
+        "竞猜与了解  |  答案不同也有趣，重点是解释为什么。",
+        "CHAPTER 06   /   51—60",
+        "两人份的脑洞",
+        "合作与默契  |  两部手机也能拍成同一件作品。",
+        "CHAPTER 07   /   61—70",
+        "留白的那一页",
+        "轻微暧昧与纪念  |  不要求表白，让情绪自然发生。"
+      ],
+      "ignoredCells": [],
+      "filename": "取景框里的我们_70道命题摄影挑战.docx",
+      "sha256": "e9567137e10361f47e8c566f8624b5ae21d7bb9d8430b0db9d16d3613a997edd"
+    },
+    "secret": {
+      "sourceParagraphs": [
+        "SECRET MISSION  /  45 CARDS",
+        "取景框里的我们",
+        "秘密任务 · 双人游戏扩展包",
+        "有些事情，直到最后一刻才揭晓。",
+        "怎么玩",
+        "随机抽取  每次见面前各抽 3 张任务卡，彼此保密。",
+        "潜伏执行  在摄影、散步、吃饭和聊天时自然完成任务。",
+        "现场抓包  每人有 2 次指认机会，猜中具体任务则该任务失效；猜错仅消耗一次机会。",
+        "禁止作弊  不能直接要求对方说出指定词或做指定动作，不编造结果；任何人可无条件跳题。",
+        "最终揭秘  约会结束前先互相猜测，再公开卡片，回顾完成任务的时刻。",
+        "小小奖赏  完成更多任务的人可获得事先约定的小奖励，例如下次饮品选择权；平局皆可。",
+        "四类任务 · 五张特殊卡",
+        "01—10   语言陷阱  /  自然聊天中的小小挑战。",
+        "11—20   行为诱导  /  让互动自然发生，不强迫对方。",
+        "21—30   秘密行动  /  考验自己的脑洞、演技和隐蔽程度。",
+        "31—40   隐晦浪漫  /  留一点温柔，不强求亲密互动。",
+        "41—45   真假任务卡  /  混入普通卡组，让猜测变得更有趣。",
+        "秘密任务可与 70 道摄影命题同时进行；打印后沿虚线裁剪，卡片正面朝下混合抽取。",
+        "MISSION SET 01   /   01—10",
+        "语言陷阱",
+        "自然聊天中的小小挑战。",
+        "MISSION SET 02   /   11—20",
+        "行为诱导",
+        "让互动自然发生，不强迫对方。",
+        "MISSION SET 03   /   21—30",
+        "秘密行动",
+        "考验自己的脑洞、演技和隐蔽程度。",
+        "MISSION SET 04   /   31—40",
+        "隐晦浪漫",
+        "留一点温柔，不强求亲密互动。",
+        "MISSION SET 05   /   41—45",
+        "真假任务卡",
+        "混入普通卡组，让猜测变得更有趣。"
+      ],
+      "ignoredCells": [
+        "留空\n非任务卡，不参与抽签。"
+      ],
+      "filename": "取景框里的我们_45张秘密任务卡.docx",
+      "sha256": "378348dd0ba7a95ca7f4bd57b801e1549e3c329d3858489f68e41789fc159d4f"
+    }
+  }
+};
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const randomIndex = n => {
+    if (!Number.isInteger(n) || n < 1) throw new Error('Empty random pool');
+    if (globalThis.crypto?.getRandomValues) {
+      const a = new Uint32Array(1), limit = Math.floor(4294967296 / n) * n;
+      do { crypto.getRandomValues(a); } while (a[0] >= limit);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  };
+  const sample = (pool, count) => {
+    const copy = [...pool], picked = [];
+    while (copy.length && picked.length < count) picked.push(copy.splice(randomIndex(copy.length), 1)[0]);
+    return picked;
+  };
+  window.BF = {
+    randomIndex, sample,
+    photoPool(session, category = 'all') {
+      return BF_DATA.photo.filter(c => !session.completed.includes(c.id) && (category === 'all' || c.category === category));
+    },
+    drawPhoto(session, category, count) {
+      const cards = sample(this.photoPool(session, category), count);
+      session.photoHand = cards.map(c => c.id);
+      session.activePhoto = cards.length === 1 ? cards[0].id : null;
+      return cards;
+    },
+    completePhoto(session, id) {
+      if (!BF_DATA.photo.some(c => c.id === id)) throw new Error('Unknown card');
+      if (!session.completed.includes(id)) session.completed.push(id);
+      session.photoHand = []; session.activePhoto = null;
+    }
+  };
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  Object.assign(BF, {
+    drawSecrets(session, player) {
+      const hand = session.players[player].cards;
+      if (session.revealed || hand.length >= 3) return [];
+      const used = session.players.flatMap(p => p.cards.map(c => c.id));
+      const cards = BF.sample(BF_DATA.secret.filter(c => !used.includes(c.id)), 3 - hand.length);
+      hand.push(...cards.map(c => ({ id: c.id, status: 'pending', note: '' })));
+      return cards;
+    },
+    setSecretStatus(session, player, slot, status) {
+      if (!['pending', 'completed', 'failed', 'caught', 'abandoned'].includes(status)) throw new Error('Invalid status');
+      if (!session.players[player]?.cards[slot] || session.revealed) return false;
+      session.players[player].cards[slot].status = status;
+      return true;
+    },
+    accuse(session, player, success, slot) {
+      const who = session.players[player], other = session.players[1-player];
+      if (session.revealed || who.accusations >= 2 || (success && (!other.cards[slot] || other.cards[slot].status !== 'pending'))) return false;
+      who.accusations++;
+      if (success) other.cards[slot].status = 'caught';
+      return true;
+    }
+  });
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const KEY = 'between-frames.v1';
+  const photoIDs = new Set(BF_DATA.photo.map(c => c.id));
+  const secretIDs = new Set(BF_DATA.secret.map(c => c.id));
+  const assert = (ok, msg) => { if (!ok) throw new Error(msg || '备份结构不完整'); };
+  const validText = (x, max) => typeof x === 'string' && x.length <= max;
+  const validIDs = (xs, pool, max) => Array.isArray(xs) && xs.length <= max && new Set(xs).size === xs.length && xs.every(x => pool.has(x));
+  const freshSession = (name, names) => ({
+    id: crypto.randomUUID?.() || `s-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    name, started: new Date().toISOString(), completed: [], favorites: [], photoHand: [], activePhoto: null,
+    mode: 'shared', localPlayer: 0, phase: 'setup', revealed: false,
+    players: names.map(name => ({ name, cards: [], accusations: 0 }))
+  });
+  const fresh = () => { const s = freshSession('第一次漫游', ['玩家A', '玩家B']); return { version: 1, currentId: s.id, sessions: [s], settings: { reduceMotion: false, vibration: false } }; };
+  function validate(data) {
+    assert(data && data.version === 1, '不支持的备份版本');
+    assert(Array.isArray(data.sessions) && data.sessions.length > 0 && data.sessions.length <= 200, '场次数量无效');
+    assert(new Set(data.sessions.map(s => s.id)).size === data.sessions.length, '场次编号重复');
+    for (const s of data.sessions) {
+      assert(validText(s.id, 100) && s.id.length && validText(s.name, 40) && s.name.trim(), '场次名称无效');
+      assert(typeof s.started === 'string' && Number.isFinite(Date.parse(s.started)), '开始时间无效');
+      assert(validIDs(s.completed, photoIDs, 70) && validIDs(s.favorites, photoIDs, 70), '摄影任务记录无效');
+      assert(validIDs(s.photoHand, photoIDs, 3) && s.photoHand.every(id => !s.completed.includes(id)), '抽取记录无效');
+      assert(s.activePhoto === null || s.photoHand.includes(s.activePhoto), '当前摄影卡无效');
+      assert(['shared','independent'].includes(s.mode) && [0,1].includes(s.localPlayer), '设备模式无效');
+      assert(['setup','handoff','playing','reveal'].includes(s.phase) && typeof s.revealed === 'boolean' && (s.phase === 'reveal') === s.revealed, '揭秘状态无效');
+      assert(Array.isArray(s.players) && s.players.length === 2, '需要两位玩家');
+      const all = [];
+      for (const p of s.players) {
+        assert(validText(p.name, 16) && p.name.trim(), '昵称无效');
+        assert(Number.isInteger(p.accusations) && p.accusations >= 0 && p.accusations <= 2, '抓包次数无效');
+        assert(Array.isArray(p.cards) && p.cards.length <= 3, '秘密任务数量无效');
+        for (const c of p.cards) {
+          assert(secretIDs.has(c.id) && ['pending','completed','failed','caught','abandoned'].includes(c.status) && validText(c.note, 500), '秘密任务记录无效');
+          all.push(c.id);
+        }
+      }
+      assert(new Set(all).size === all.length, '秘密任务有重复');
+    }
+    assert(data.sessions.some(s => s.id === data.currentId), '找不到当前场次');
+    assert(data.settings && typeof data.settings.reduceMotion === 'boolean' && typeof data.settings.vibration === 'boolean', '设置无效');
+    // Copy only known schema fields. Imported values are rendered as text, never HTML.
+    return { version: 1, currentId: data.currentId, settings: { reduceMotion: data.settings.reduceMotion, vibration: data.settings.vibration },
+      sessions: data.sessions.map(s => ({ id: s.id, name: s.name, started: s.started, completed: [...s.completed], favorites: [...s.favorites],
+        photoHand: [...s.photoHand], activePhoto: s.activePhoto, mode: s.mode, localPlayer: s.localPlayer, phase: s.phase, revealed: s.revealed,
+        players: s.players.map(p => ({ name: p.name, accusations: p.accusations, cards: p.cards.map(c => ({id:c.id,status:c.status,note:c.note})) })) })) };
+  }
+  window.BFStore = {
+    fresh, freshSession, validate, warning: '',
+    load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return fresh();
+        return validate(JSON.parse(raw));
+      } catch (e) { this.warning = '存档暂时无法读取，本页仍可临时游玩。你可以在存档页导出备份。原有记录不会被自动覆盖。'; this.readFailed = true; return fresh(); }
+    },
+    save(data, explicit = false) {
+      if (this.readFailed && !explicit) return false;
+      try { localStorage.setItem(KEY, JSON.stringify(data)); this.readFailed = false; this.warning = ''; return true; }
+      catch (e) { this.warning = '保存失败：浏览器存储不可用或空间不足。请保持本页打开，并导出 JSON 备份。'; return false; }
+    },
+    parseBackup(text) { assert(text.length <= 3000000, '文件超过 3 MB'); return validate(JSON.parse(text)); }
+  };
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  let state = BFStore.load(), route = 'home', category = 'all', drawCount = 1, busy = false;
+  let player = null, gateTarget = 0, visible = new Set(), revealPlayer = 0, revealSlot = 0, revealOpen = false;
+  let toastTimer, deferredInstall;
+  const $ = s => document.querySelector(s);
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const session = () => state.sessions.find(s => s.id === state.currentId);
+  const photo = id => BF_DATA.photo.find(c => c.id === id);
+  const secret = id => BF_DATA.secret.find(c => c.id === id);
+  const statusText = {pending:'进行中', completed:'已完成', failed:'未完成', caught:'被识破', abandoned:'已放弃'};
+  const date = v => new Date(v).toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'}).replaceAll('/','.');
+  const icon = (name, cls = '') => {
+    const paths = {
+      camera:'<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/><path d="M17 10h1"/>',
+      mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 19l6-8m12 8-6-8"/>',
+      leaf:'<path d="M20 3C9 2 3 7 5 14c2 7 15 7 15-11Z M4 21 16 8M9 16v-5m4 1h4"/>',
+      star:'<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',
+      close:'<path d="m6 6 12 12M6 18 18 6"/>',
+      back:'<path d="m14 6-6 6 6 6"/>',
+      check:'<path d="m5 12 4 4L19 6"/>',
+      eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+      settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
+      book:'<path d="M12 6c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v15"/>',
+      archive:'<path d="M4 8h16v13H4zM2 3h20v5H2zM9 12h6"/>',
+      sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
+    };
+    return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.leaf}</svg>`;
+  };
+  const button = (label, action, cls = '', attrs = '') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${label}</button>`;
+  const back = (title, en) => `<div class="page-heading"><button class="back" data-action="home" aria-label="返回首页">${icon('back')}</button><div><span class="eyebrow">${en}</span><h1>${title}</h1></div></div>`;
+  const badge = text => `<span class="badge">${esc(text)}</span>`;
+  const progress = (value, total, label) => `<div class="progress" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${value}"><span style="width:${value / total * 100}%"></span></div>`;
+  function save(explicit = false) {
+    BFStore.save(state, explicit);
+    $('#storage-warning')?.remove();
+    if (BFStore.warning) $('#main').insertAdjacentHTML('afterbegin', `<p id="storage-warning" class="notice" role="alert">${esc(BFStore.warning)}</p>`);
+  }
+  function toast(message) {
+    clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').classList.add('show');
+    toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 3200);
+    if (state.settings.vibration && navigator.vibrate) navigator.vibrate(15);
+  }
+  function hidePrivate() { visible.clear(); player = null; revealOpen = false; }
+  function navigate(next) {
+    hidePrivate(); route = next; render(); window.scrollTo({top:0,behavior:'instant'}); $('#main').focus({preventScroll:true});
+  }
+  function confirmBox(title, text, label, callback, danger = false) {
+    hidePrivate(); render();
+    const d = $('#dialog');
+    d.innerHTML = `<form method="dialog"><span class="eyebrow">A LITTLE PAUSE</span><h2 id="dialog-title">${esc(title)}</h2><p>${esc(text)}</p><div class="actions">${button('再想一下','cancel-dialog','secondary')}<button class="btn ${danger?'danger':''}" id="confirm-dialog" value="confirm">${esc(label)}</button></div></form>`;
+    d.onclose = () => { if (!d.open) d.innerHTML = ''; };
+    d.querySelector('form').onsubmit = e => { e.preventDefault(); d.close('confirm'); callback(); };
+    d.showModal();
+  }
+  function header() {
+    $('#header').innerHTML = `<div class="topbar"><button class="wordmark" data-action="home" aria-label="photo 首页">photo<span>BETWEEN FRAMES</span></button><button class="session-chip" data-action="archives">${icon('sun')}<span>${esc(session().name)}</span></button></div>`;
+    $('#footer').innerHTML = `<div class="footer-inner"><span>双人限定 · 故事未完待续</span><span class="footer-mark">MADE FOR TWO, AT YOUR OWN PACE.</span></div>`;
+  }
+  function home() {
+    const s = session();
+    return `<section class="hero"><div class="hero-copy"><span class="eyebrow">A SMALL ADVENTURE FOR TWO</span><h1 class="brand-title">photo<i class="title-flower" aria-hidden="true">✳</i></h1><p class="english-title">Between Frames</p><p class="tagline">世界很大，今天一起发现一点。</p><div class="hero-note"><span class="tiny-line"></span>带上手机，也带上一点好奇心。</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="film-edge"></div><div class="polaroid"><div class="landscape"><svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce3d8"/><stop offset="1" stop-color="#e9dfc5"/></linearGradient><linearGradient id="land" x2="1" y2="1"><stop stop-color="#8c9b76"/><stop offset="1" stop-color="#4c6452"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter></defs><g filter="url(#grain)"><rect width="400" height="440" fill="url(#sky)"/><circle cx="292" cy="107" r="44" fill="#f4ecd1"/><path d="M0 252Q70 153 165 239T400 223V440H0" fill="#a4af91"/><path d="M0 312Q150 207 265 281T400 275V440H0" fill="url(#land)"/><path d="M264 275Q144 342 252 440H355Q200 343 280 276" fill="#bdb598"/><path d="M40 0 58 400M40 110 4 48M46 176 120 71M54 272 0 211M337 0 329 337M334 147 393 72M331 225 283 143" stroke="#3e5546" stroke-width="7"/><g fill="#536b51"><ellipse cx="24" cy="38" rx="84" ry="51"/><ellipse cx="93" cy="50" rx="73" ry="43"/><ellipse cx="3" cy="147" rx="65" ry="43"/><ellipse cx="124" cy="84" rx="43" ry="32"/><ellipse cx="364" cy="14" rx="104" ry="79"/><ellipse cx="391" cy="116" rx="57" ry="49"/><ellipse cx="310" cy="65" rx="48" ry="59"/></g><g fill="#718269"><ellipse cx="22" cy="6" rx="54" ry="40"/><ellipse cx="91" cy="16" rx="57" ry="33"/><ellipse cx="369" cy="36" rx="61" ry="34"/></g><path d="M207 350v34m-7-19h15m57 2v31m-6-18h13" stroke="#3f4f43" stroke-width="5"/><circle cx="207" cy="344" r="7" fill="#4b5847"/><circle cx="272" cy="361" r="7" fill="#4b5847"/></g></svg><div class="viewfinder"><span></span><span></span><span></span><span></span><b>OUR LITTLE WANDER</b></div></div><div class="photo-caption">somewhere, with you.<span>日常 / 未完待续</span></div></div><div class="stamp">LET'S<br>GET LOST<span>✳</span></div><span class="art-caption">在平常的风景里，收藏一点不平常。</span></div></section>
+      <div class="section-label"><span>今天，想怎么玩？</span><span>TWO WAYS TO WANDER</span></div><section class="mode-grid" aria-label="选择游戏模式"><article class="mode-card photo-mode"><div class="mode-top">${icon('camera')}<span>一起看见 / 摄影命题</span></div><h2>明目张胆<span>01</span></h2><p>同一个题目，两种取景方式。<br>把平凡的一天，拍成你们的独家故事。</p><div class="mode-progress"><span>已收集 ${s.completed.length} / 70 个瞬间</span><span>剩余 ${70-s.completed.length}</span></div>${progress(s.completed.length,70,'摄影总进度')}${button(s.photoHand.length?'继续这张摄影卡':'开始抽卡','photo','wide')}${button('查看摄影进度与收藏','progress','text-btn')}</article>
+      <article class="mode-card secret-mode"><div class="mode-top">${icon('mail')}<span>留一点秘密 / 秘密任务</span></div><h2>偷偷摸摸<span>02</span></h2><p>各自藏好三件小事，在相处中悄悄完成。<br>直到最后一刻，再交换彼此的秘密。</p><div class="secret-teaser"><span class="seal-small">✳</span><span>${s.revealed?'今天的秘密已经揭晓':s.players.some(p=>p.cards.length)?'信封已收好 · 内容仅自己可见':'45 张密封信笺 · 每人 3 张'}</span></div>${button(s.revealed?'重温今天的秘密':'开启秘密任务','secret','wide secondary')}</article></section>
+      <nav class="utility-nav" aria-label="更多功能">${[['book','游戏规则','rules'],['archive','游戏存档','archives'],['settings','设置','settings'],['leaf','关于游戏','about']].map(([i,t,a])=>button(icon(i)+t,a,'utility')).join('')}</nav>`;
+  }
+  function photoCard(c, selected = false) {
+    const s = session(), done = s.completed.includes(c.id), favorite = s.favorites.includes(c.id);
+    return `<article class="task-card ${selected?'selected':''}"><div class="card-meta"><span>PHOTOGRAPHY / ${String(c.number).padStart(2,'0')}</span>${badge(c.category)}</div><div class="card-flower">${icon('camera')}</div><h2>${esc(c.title)}</h2><p class="task-description">${esc(c.description)}</p><div class="card-rule">不必拍得完美，让好奇心先按下快门。</div>${selected?`<div class="actions">${button(icon('check')+(done?'已经完成':'完成任务'),'complete-photo','',done?'disabled':'')}${button(favorite?'取消收藏':'收藏题目','favorite','secondary',`data-id="${c.id}" aria-pressed="${favorite}"`)}</div><div class="actions subtle">${button('暂时跳过','skip-photo','text-btn')}${button('返回首页','home','text-btn')}</div>`:button('选择这个题目','choose-photo','wide',`data-id="${c.id}"`)}</article>`;
+  }
+  function photography() {
+    const s = session(), pool = BF.photoPool(s,category);
+    if (s.activePhoto) return `${back('把这一刻，拍下来','IN THE VIEWFINDER')}<div class="narrow">${photoCard(photo(s.activePhoto),true)}</div>`;
+    if (s.photoHand.length) return `${back('三张灵感，选一张出发','CHOOSE YOUR FRAME')}<p class="page-intro">选一个此刻最想尝试的题目，另外的题目会回到题库。</p><div class="draw-three">${s.photoHand.map(id=>photoCard(photo(id))).join('')}</div>${button('收好灵感，重新抽取','skip-photo','text-btn')}`;
+    return `${back('下一张，会是什么？','THE OPEN DECK')}<div class="draw-layout"><div class="draw-controls"><p class="page-intro">从身边开始，让普通的事物变得有趣。</p><label for="category">今天的取景主题</label><select id="category"><option value="all">全部主题 · 随心漫游</option>${BF_DATA.photoCategories.map(g=>`<option ${g.name===category?'selected':''} value="${esc(g.name)}">${esc(g.name)}</option>`).join('')}</select><label>抽取方式</label><div class="segmented" role="group" aria-label="抽取方式">${button('一张灵感','draw-one',drawCount===1?'active':'',`aria-pressed="${drawCount===1}"`)}${button('三选一','draw-three',drawCount===3?'active':'',`aria-pressed="${drawCount===3}"`)}</div><p class="muted">这个主题还剩 ${pool.length} 道题目。<br>已完成的题目会留在回忆里，跳过的还会再相遇。</p>${button(pool.length?'抽一张今日灵感':'这个主题已全部完成','draw-photo','wide',pool.length?'':'disabled')}${!pool.length?button('换个主题继续探索','all-categories','text-btn'):''}</div><div class="deck-back" id="deck"><div class="deck-border">${icon('camera')}<span>BETWEEN<br><i>FRAMES</i></span><small>世界很大，今天一起发现一点。</small><span class="deck-bottom">70 MOMENTS TO DISCOVER</span></div></div></div>`;
+  }
+  function progressPage() {
+    const s = session();
+    const list = (ids, empty) => ids.length ? `<div class="saved-list">${ids.map(id=>{const c=photo(id);return `<article><span class="eyebrow">${esc(c.category)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p>${s.favorites.includes(id)?button('取消收藏','favorite','text-btn',`data-id="${id}"`):''}</article>`;}).join('')}</div>` : `<p class="empty">${empty}</p>`;
+    return `${back('我们收集的瞬间','LITTLE THINGS, KEPT')}<section class="paper"><div class="stats"><div><b>70</b><span>全部命题</span></div><div><b>${s.completed.length}</b><span>已经完成</span></div><div><b>${70-s.completed.length}</b><span>等待发现</span></div></div>${BF_DATA.photoCategories.map(g=>{const n=s.completed.filter(id=>photo(id).category===g.name).length;return `<div class="category-progress"><div><span>${esc(g.name)}</span><span>${n} / 10</span></div>${progress(n,10,g.name)}</div>`;}).join('')}</section><h2 class="section-title">收藏的灵感 <small>${s.favorites.length}</small></h2>${list(s.favorites,'还没有收藏。遇到喜欢的摄影卡时，把它留下来。')}<h2 class="section-title">已经完成 <small>${s.completed.length}</small></h2>${list(s.completed,'第一张照片，还在路上。')}`;
+  }
+  function secretHome() {
+    const s = session();
+    if (s.revealed) return revealPage();
+    if (route === 'private' && player !== null) return privatePage();
+    if (route === 'handoff') return gatePage();
+    const any = s.players.some(p=>p.cards.length);
+    return `${back('有些事情，先不告诉你','SEALED FOR YOU')}<div class="secret-intro narrow"><div class="envelope static" aria-hidden="true"><span class="envelope-flap"></span><span class="wax">✳</span></div><h2>${any?'秘密已好好收起':'先约定，怎么交换秘密'}</h2><p>一人三封，只给自己看。<br>让任务自然发生，也允许什么都不发生。</p>${!any?`<form id="setup-form" class="paper setup-form"><div class="field-pair">${s.players.map((p,i)=>`<label>玩家${i===0?'A':'B'}的昵称<input name="name${i}" maxlength="16" value="${esc(p.name)}" required autocomplete="off"></label>`).join('')}</div><label for="device-mode">今天的设备</label><select name="mode" id="device-mode"><option value="shared" ${s.mode==='shared'?'selected':''}>两个人，共用一部手机</option><option value="independent" ${s.mode==='independent'?'selected':''}>各自用自己的手机</option></select><label for="local-player">独立使用时，这部手机属于</label><select name="localPlayer" id="local-player"><option value="0" ${s.localPlayer===0?'selected':''}>玩家A</option><option value="1" ${s.localPlayer===1?'selected':''}>玩家B</option></select><p class="small muted">双手机各自在本机保存，不同步进度，也不保证跨设备任务不重复。默认昵称无需使用真名。</p><button class="btn wide" type="submit">保存约定，准备领信</button></form>`:`<div class="player-options">${(s.mode==='shared'?[0,1]:[s.localPlayer]).map(i=>button(`${esc(s.players[i].name)} · ${s.players[i].cards.length?'查看密封信笺':'领取三封信'}`,'gate','wide secondary',`data-player="${i}"`)).join('')}</div><div class="actions">${button('抓包记录','catch','secondary')}${button('任务揭秘','end-game')}</div>`}<p class="small muted">每人两次指认机会。任何任务都可以无条件放弃。</p></div>`;
+  }
+  function gatePage() {
+    const s=session(), p=s.players[gateTarget];
+    return `${back('把手机交给下一位','A MOMENT OF PRIVACY')}<section class="handoff narrow paper"><div class="handoff-symbol">${icon('mail')}</div><span class="eyebrow">FOR YOUR EYES ONLY</span><h2>现在，请 ${esc(p.name)} 拿好手机。</h2><p>让另一位暂时移开视线。<br>准备好了，再亲手打开自己的信封。</p>${button('我是 '+esc(p.name)+'，继续','unlock','wide')}<p class="small muted">这是一道交接提醒，请彼此尊重查看边界。</p></section>`;
+  }
+  function privatePage() {
+    const s=session(), p=s.players[player];
+    return `${back('只属于你的三封信','FOR YOUR EYES ONLY')}<div class="private-heading"><p>${esc(p.name)}，请私下查看。<br><span class="muted">离开页面时，信封会自动合上。</span></p>${button('全部隐藏','hide-secrets','secondary')}</div>${!p.cards.length?`<section class="paper narrow centered"><div class="envelope static"><span class="envelope-flap"></span><span class="wax">✳</span></div><h2>你的三件小事，尚未拆封</h2><p>普通任务与特殊任务一起随机抽取。</p>${button('随机领取三封信','draw-secrets','wide')}</section>`:`<div class="secret-grid">${p.cards.map((c,i)=>{const open=visible.has(i), q=secret(c.id);return `<article class="secret-card ${open?'opened':''}"><div class="card-meta"><span>${['第一封信','第二封信','第三封信'][i]}</span>${badge(statusText[c.status])}</div>${open?`<div class="secret-content">${badge(q.category)}<h2>${esc(q.title)}</h2><p class="task-description">${esc(q.description)}</p>${q.id==='secret-45'?`<label>写下你的自定义任务<textarea data-note="${i}" maxlength="500" placeholder="写一件合理、舒适的小事">${esc(c.note)}</textarea></label>`:''}</div>${button('隐藏任务','toggle-secret','wide secondary',`data-slot="${i}"`)}<label class="status-label" for="status-${i}">记录这封信的结果</label><select id="status-${i}" data-status="${i}">${Object.entries(statusText).map(([v,t])=>`<option value="${v}" ${c.status===v?'selected':''}>${t}</option>`).join('')}</select>`:`<button class="envelope" data-action="toggle-secret" data-slot="${i}" aria-label="查看${['第一','第二','第三'][i]}封信"><span class="envelope-flap"></span><span class="wax">✳</span><span class="envelope-label">点击查看任务</span></button><p class="small muted centered">密封中 · 仅在你主动打开后显示</p>`}</article>`;}).join('')}</div><div class="handoff-bar"><p>看完了，把秘密藏好。</p>${button(s.mode==='shared'&&player===0&&!s.players[1].cards.length?'隐藏并交给另一位':'隐藏并回到游戏','pass-phone','wide')}</div>`}`;
+  }
+  function catchPage() {
+    const s=session();
+    return `${back('我好像，发现了什么','CAUGHT IN THE ACT')}<p class="page-intro">先口头说出猜测，再由双方共同确认结果。<br>每次确认都会消耗一次指认机会。</p><div class="mode-grid">${(s.mode==='shared'?[0,1]:[s.localPlayer]).map(i=>{const p=s.players[i];return `<section class="paper"><h2>${esc(p.name)}</h2><p>还剩 <b>${2-p.accusations}</b> 次指认机会</p>${button('记录一次指认','record-catch','wide secondary',`data-player="${i}" ${p.accusations>=2?'disabled':''}`)}</section>`;}).join('')}</div>${button('回到秘密任务','secret','text-btn')}`;
+  }
+  function catchDialog(i) {
+    const s=session(), other=s.players[1-i], d=$('#dialog');
+    d.innerHTML=`<form id="catch-form"><h2 id="dialog-title">双方确认这次指认</h2><p>由 ${esc(s.players[i].name)} 指认，确认后消耗一次机会。</p><label for="catch-result">这次猜对了吗？</label><select id="catch-result" name="result"><option value="miss">没有猜对</option><option value="hit">猜对了，双方已确认</option></select><label for="catch-slot">猜对时，被识破的是对方哪封信？</label><select id="catch-slot" name="slot">${s.mode==='independent'?'<option value="remote">对方在另一部手机上，自行标记</option>':other.cards.map((c,k)=>`<option value="${k}" ${c.status!=='pending'?'disabled':''}>${['第一封信','第二封信','第三封信'][k]}${c.status!=='pending'?' · 已结束':''}</option>`).join('')}</select><p class="small muted">只选择信封位置，不在这里展示对方的任务。双方应在私下核对后记录。</p><div class="actions">${button('取消','cancel-dialog','secondary')}<button class="btn" type="submit">确认记录</button></div></form>`;
+    d.showModal();
+    $('#catch-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),hit=f.get('result')==='hit';let ok;
+      if(s.mode==='independent'){ if(s.players[i].accusations>=2)return;s.players[i].accusations++;ok=true; }
+      else ok=BF.accuse(s,i,hit,Number(f.get('slot')));
+      if(!ok){toast('对方没有可记录的进行中任务，请核对信封状态。');return;}
+      save();d.close();render();toast(hit?'指认已记录，请对方确认任务状态。':'已记录，下一次再留意一点。');
+    };
+  }
+  function revealPage() {
+    const s=session(), indices=s.mode==='shared'?[0,1]:[s.localPlayer];
+    if(!indices.includes(revealPlayer))revealPlayer=indices[0];
+    const p=s.players[revealPlayer], c=p.cards[revealSlot], q=c&&secret(c.id);
+    return `${back('原来，刚才是这样','THE LAST FRAME')}<div class="reveal-intro"><span class="eyebrow">每一件小事，都有了另一种解释。</span><h2>今天的秘密，慢慢说。</h2></div><div class="segmented reveal-tabs" role="group" aria-label="选择揭秘玩家">${indices.map(i=>button(esc(s.players[i].name),'reveal-player',i===revealPlayer?'active':'',`data-player="${i}" aria-pressed="${i===revealPlayer}"`)).join('')}</div><section class="reveal-card narrow paper"><div class="card-meta"><span>${esc(p.name)} · ${['第一封信','第二封信','第三封信'][revealSlot]}</span><span>FINALE</span></div>${c?(revealOpen?`<div class="revealed-content">${badge(q.category)}<h2>${esc(q.title)}</h2><p class="task-description">${esc(q.description)}</p>${c.note?`<p class="custom-note">${esc(c.note)}</p>`:''}${badge(statusText[c.status])}</div>${button('收起这封信','open-reveal','wide secondary')}`:`<button class="envelope" data-action="open-reveal" aria-label="揭开这封信"><span class="envelope-flap"></span><span class="wax">✳</span><span class="envelope-label">点击，揭开这一封</span></button>`):'<p class="empty">这位玩家本场没有领取任务。</p>'}<div class="actions">${button('上一封','prev-reveal','text-btn',revealSlot===0?'disabled':'')}${button(revealSlot===2?'换一位讲述':'下一封','next-reveal','text-btn')}</div></section><div class="summary-grid">${indices.map(i=>{const p=s.players[i];return `<section class="summary"><h3>${esc(p.name)}</h3><b>${p.cards.filter(c=>c.status==='completed').length}<small> / ${p.cards.length}</small></b><p>完成的小事</p><span class="small">${p.cards.filter(c=>c.status==='caught').length} 被识破 · ${p.cards.filter(c=>c.status==='failed').length} 未完成 · ${p.cards.filter(c=>c.status==='abandoned').length} 放弃 · ${p.cards.filter(c=>c.status==='pending').length} 未标记</span></section>`;}).join('')}</div><p class="centered muted">不是输赢，是今天多出来的几个故事。</p>${button('收好今天，返回首页','home','text-btn')}`;
+  }
+  function archives() {
+    return `${back('每次漫游，都有回声','THE WANDER ARCHIVE')}<div class="archive-tools">${button('开始新的约会场次','new-session')}${button('导出 JSON 备份','export','secondary')}<label class="btn secondary file-label">导入 JSON 备份<input id="import-file" type="file" accept="application/json,.json"></label></div><p class="small muted">记录保存在当前浏览器。未揭秘的信封在这里始终密封。</p><div class="archive-list">${[...state.sessions].reverse().map(s=>`<article class="paper archive-item"><div><span class="eyebrow">${date(s.started)} ${s.id===state.currentId?' / 当前场次':''}</span><h2>${esc(s.name)}</h2><p>摄影 ${s.completed.length} / 70 · ${s.revealed?'秘密已揭秘':'秘密密封中'}</p></div><div class="archive-actions">${button(s.id===state.currentId?'继续游戏':'查看此场次','load-session','secondary',`data-id="${esc(s.id)}"`)}${s.revealed?button('查看揭秘','history-reveal','text-btn',`data-id="${esc(s.id)}"`):''}${button('重置此场次','reset-session','text-btn danger-text',`data-id="${esc(s.id)}"`)}</div></article>`).join('')}</div>${button('清空全部游戏记录','clear-all','text-btn danger-text')}`;
+  }
+  function settings() {
+    return `${back('按舒服的节奏来','MAKE YOURSELF AT HOME')}<section class="paper narrow"><div class="setting-row"><label for="reduce-motion">减少动态效果<span>系统设置也会自动生效</span></label><input id="reduce-motion" type="checkbox" ${state.settings.reduceMotion?'checked':''}></div><div class="setting-row"><label for="vibration">轻微震动反馈<span>仅在设备与浏览器支持时可用</span></label><input id="vibration" type="checkbox" ${state.settings.vibration?'checked':''}></div><p class="muted">默认无声音。照片请用手机相机拍摄，游戏不读取或保存照片。</p>${deferredInstall?button('添加到主屏幕','install','wide secondary'):''}<div class="installation"><h3>随身带上这本小册子</h3><p>iPhone：用 Safari 打开，轻点分享，再选“添加到主屏幕”。<br>Android：在系统浏览器菜单中选择“安装应用”或“添加到主屏幕”。</p><p class="small muted" id="offline-status">离线状态：正在检查…</p></div></section>`;
+  }
+  function rules() {
+    const steps=(title,items)=>`<section class="paper"><h2>${title}</h2><ol class="rules-list">${items.map(t=>`<li>${t}</li>`).join('')}</ol></section>`;
+    return `${back('开始之前，小小约定','OUR GROUND RULES')}<div class="mode-grid">${steps('明目张胆 · 摄影命题',['双方抽取同一个摄影题目。','分别拍摄或共同完成。','拍摄期间尽量不看对方的作品。','完成后共同欣赏照片。','分享各自拍摄的创意。','不以摄影技术判断输赢。'])}${steps('偷偷摸摸 · 秘密任务',['每人抽取三张秘密任务卡。','不得提前公开自己的任务。','在约会过程中自然完成。','每人拥有两次抓包机会，结果由双方确认。','不得直接要求对方执行指定行为来作弊。','约会结束时先互相猜测，再公开秘密任务。'])}</div><section class="consent"><h2>舒服，比完成更重要。</h2><p>双方都可以无条件拒绝不舒服的任务。游戏可以随时暂停。<br>游戏不是感情测试，也没有规定的故事结局。</p><p>拍人、分享或公开照片前，先取得同意；不打扰陌生人。拍摄时留意周围环境。</p></section><details class="paper source-rules"><summary>查看 Word 原文游戏规则</summary>${['photo','secret'].map(k=>`<h3>${k==='photo'?'摄影挑战':'秘密任务'} · 来源原文</h3>${BF_DATA.sources[k].sourceParagraphs.slice(4,k==='photo'?10:11).map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}<p class="notice">原文中的可选计分与小奖励仅在此保留作来源说明，本游戏不设积分、输赢奖励或惩罚。</p></details>`;
+  }
+  function about() {
+    return `${back('给两个人的，小小漫游','ABOUT BETWEEN FRAMES')}<section class="paper narrow about"><div class="about-logo">photo<span>Between Frames</span></div><h2>世界很大，今天一起发现一点。</h2><p>《photo》是一款把现实当作游乐场的双人小游戏。一起看见，悄悄行动，再把今天讲给彼此听。</p><p>70 道摄影命题，40 张普通秘密任务，5 张特殊秘密任务，完整取自你提供的两份 Word 文档。</p><p>无需账户、不收费、没有广告。记录只在本机浏览器，不上传游戏记录或照片。</p><p class="muted small">共用手机依靠互相尊重查看边界。这里没有 PIN 或加密认证；本机存档、导出文件和网站源代码均可被有设备访问权限的人读取。双手机不联机、不去重、不同步。</p><span class="eyebrow">VERSION 1.0.1 · MADE FOR AN ORDINARY, LOVELY DAY</span></section>`;
+  }
+  function render() {
+    document.documentElement.classList.toggle('reduce-motion',state.settings.reduceMotion);
+    header();
+    const views={home,photo:photography,progress:progressPage,secret:secretHome,private:secretHome,handoff:gatePage,catch:catchPage,archives,settings,rules,about};
+    $('#main').innerHTML=(BFStore.warning?`<p id="storage-warning" class="notice" role="alert">${esc(BFStore.warning)}</p>`:'')+(views[route]||home)();
+    if (!state.settings.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('#main').animate?.([{opacity:.65,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    if(/MicroMessenger/i.test(navigator.userAgent)&&!sessionStorage.getItem('bf-wechat-notice')){sessionStorage.setItem('bf-wechat-notice','1');toast('微信内 PWA 功能可能受限，建议用系统浏览器打开并收藏。');}
+    if(route==='settings')offlineStatus();
+  }
+  async function offlineStatus() {
+    const el=$('#offline-status');if(!el)return;
+    if(location.protocol==='file:'){el.textContent='单文件本地运行：不需要离线缓存，直接打开即可。';return;}
+    try { const keys=await caches.keys(); if(el.isConnected)el.textContent=keys.some(k=>k.startsWith('between-frames-'))?'离线资源已缓存。建议联网完成一次刷新后再出发。':'尚未完成离线缓存。请保持联网后刷新页面。'; }
+    catch {if(el.isConnected)el.textContent='本浏览器无法检查离线缓存，核心游戏仍可使用。';}
+  }
+  function newSessionDialog() {
+    const d=$('#dialog');
+    d.innerHTML=`<form id="new-form"><span class="eyebrow">A FRESH ROLL OF FILM</span><h2 id="dialog-title">给下一次漫游起个名字</h2><label>场次名称<input name="title" maxlength="40" required value="第${state.sessions.length+1}次漫游"></label><p>当前场次会保留在存档中。</p><div class="actions">${button('取消','cancel-dialog','secondary')}<button class="btn" type="submit">开启新场次</button></div></form>`;
+    d.showModal();$('#new-form').onsubmit=e=>{e.preventDefault();const name=new FormData(e.target).get('title').trim();if(!name)return;if(state.sessions.length>=200){toast('最多保留 200 场，请先导出备份。');return;}const s=BFStore.freshSession(name,session().players.map(p=>p.name));state.sessions.push(s);state.currentId=s.id;save();d.close();navigate('home');toast('新的故事，从这里开始。');};
+  }
+  async function action(a, el) {
+    const s=session();
+    if(['home','photo','progress','archives','settings','rules','about','catch'].includes(a)){navigate(a);return;}
+    if(a==='secret'){navigate('secret');return;}
+    if(a==='cancel-dialog'){$('#dialog').close('cancel');return;}
+    if(a==='draw-one'||a==='draw-three'){drawCount=a==='draw-one'?1:3;render();return;}
+    if(a==='all-categories'){category='all';render();return;}
+    if(a==='draw-photo'){
+      if(busy)return;busy=true;el.disabled=true;$('#deck')?.classList.add('drawing');
+      const original=s.id;await new Promise(r=>setTimeout(r,state.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches?30:520));
+      BF.drawPhoto(s,category,drawCount);save();busy=false;if(route==='photo'&&session().id===original)render();return;
+    }
+    if(a==='choose-photo'){if(s.photoHand.includes(el.dataset.id)){s.activePhoto=el.dataset.id;s.photoHand=[s.activePhoto];save();render();}return;}
+    if(a==='complete-photo'){if(s.activePhoto){BF.completePhoto(s,s.activePhoto);save();render();toast('这一刻，收好了。');}return;}
+    if(a==='skip-photo'){s.photoHand=[];s.activePhoto=null;save();render();toast('没关系，换一个灵感。');return;}
+    if(a==='favorite'){const id=el.dataset.id;if(!photo(id))return;const at=s.favorites.indexOf(id);if(at<0)s.favorites.push(id);else s.favorites.splice(at,1);save();render();toast(at<0?'灵感已收藏。':'已取消收藏。');return;}
+    if(a==='gate'){gateTarget=Number(el.dataset.player);navigate('handoff');return;}
+    if(a==='unlock'){player=gateTarget;visible.clear();route='private';render();$('#main').focus();return;}
+    if(a==='draw-secrets'){if(player===null||s.revealed)return;BF.drawSecrets(s,player);if(s.mode==='independent')s.phase='playing';else s.phase=s.players.every(p=>p.cards.length===3)?'playing':'handoff';save();render();toast('三封信已密封收好。');return;}
+    if(a==='toggle-secret'){if(player===null)return;const slot=Number(el.dataset.slot);if(visible.has(slot))visible.delete(slot);else visible.add(slot);render();return;}
+    if(a==='hide-secrets'){visible.clear();render();toast('所有信封已合上。');return;}
+    if(a==='pass-phone'){const previous=player;hidePrivate();if(s.mode==='shared'&&previous===0&&!s.players[1].cards.length){gateTarget=1;route='handoff';render();}else navigate('secret');return;}
+    if(a==='record-catch'){catchDialog(Number(el.dataset.player));return;}
+    if(a==='end-game'){
+      if(!s.players.some(p=>p.cards.length)){toast('先领取今天的秘密任务。');return;}
+      confirmBox('准备交换今天的秘密了吗？','揭秘后，双方的任务将可以轮流公开查看，本场秘密任务也会停止修改。请确认两人都已准备好。','一起揭秘',()=>{s.revealed=true;s.phase='reveal';save();revealPlayer=s.mode==='independent'?s.localPlayer:0;revealSlot=0;navigate('secret');});return;
+    }
+    if(a==='reveal-player'){revealPlayer=Number(el.dataset.player);revealSlot=0;revealOpen=false;render();return;}
+    if(a==='open-reveal'){revealOpen=!revealOpen;render();return;}
+    if(a==='prev-reveal'||a==='next-reveal'){if(a==='prev-reveal')revealSlot=Math.max(0,revealSlot-1);else if(revealSlot<2)revealSlot++;else{if(s.mode==='shared')revealPlayer=1-revealPlayer;revealSlot=0;}revealOpen=false;render();return;}
+    if(a==='new-session'){newSessionDialog();return;}
+    if(a==='load-session'||a==='history-reveal'){state.currentId=el.dataset.id;save();revealPlayer=0;revealSlot=0;navigate(a==='history-reveal'?'secret':'home');return;}
+    if(a==='reset-session'){const id=el.dataset.id, old=state.sessions.find(x=>x.id===id);confirmBox('重置这一次漫游？',`“${old.name}”的摄影、收藏、秘密任务与抓包记录都会清除。其他场次会保留。`,'确认重置',()=>{const fresh=BFStore.freshSession(old.name,old.players.map(p=>p.name));fresh.id=id;state.sessions[state.sessions.findIndex(x=>x.id===id)]=fresh;save(true);navigate('archives');toast('这一场已重新准备好。');},true);return;}
+    if(a==='clear-all'){confirmBox('清空所有漫游记录？','所有场次、昵称、任务与设置都会清除。建议先导出备份，清空后无法撤销。','清空全部',()=>{state=BFStore.fresh();save(true);navigate('home');toast('所有记录已清空。');},true);return;}
+    if(a==='export'){confirmBox('导出包含秘密的备份？','JSON 备份包含所有场次和未揭秘任务的完整明文。请自己保管，不要提前发给对方。','导出备份',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`BetweenFrames-${date(new Date()).replaceAll('.','-')}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('备份已准备下载，请妥善保管。');});return;}
+    if(a==='install'&&deferredInstall){await deferredInstall.prompt();deferredInstall=null;render();}
+  }
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(el&&!el.disabled)action(el.dataset.action,el).catch(err=>{busy=false;toast('操作未完成，请重试。');console.error(err);});});
+  document.addEventListener('submit',e=>{
+    if(e.target.id!=='setup-form')return;e.preventDefault();const f=new FormData(e.target),s=session();
+    if(s.players.some(p=>p.cards.length))return;
+    for(let i=0;i<2;i++)s.players[i].name=String(f.get('name'+i)).trim().slice(0,16)||('玩家'+(i?'B':'A'));
+    s.mode=f.get('mode');s.localPlayer=Number(f.get('localPlayer'));gateTarget=s.mode==='shared'?0:s.localPlayer;save();navigate('handoff');
+  });
+  document.addEventListener('change',async e=>{
+    const t=e.target,s=session();
+    if(t.id==='category'){category=t.value;render();}
+    if(t.dataset.status!==undefined&&player!==null){BF.setSecretStatus(s,player,Number(t.dataset.status),t.value);save();render();toast('这封信的状态已更新。');}
+    if(t.id==='reduce-motion'||t.id==='vibration'){state.settings[t.id==='vibration'?'vibration':'reduceMotion']=t.checked;save();render();}
+    if(t.id==='import-file'&&t.files[0]){
+      try{if(t.files[0].size>3000000)throw new Error('文件超过 3 MB');const imported=BFStore.parseBackup(await t.files[0].text());confirmBox('用备份替换当前记录？',`将导入 ${imported.sessions.length} 场漫游，并替换本机现有记录。建议先导出当前备份。`,'确认导入',()=>{state=imported;save(true);navigate('archives');toast('备份已导入，信封保持密封。');});}
+      catch(err){toast('导入失败：'+(err instanceof SyntaxError?'文件不是有效 JSON。':err.message));t.value='';}
+    }
+  });
+  document.addEventListener('input',e=>{if(e.target.dataset.note!==undefined&&player!==null){session().players[player].cards[Number(e.target.dataset.note)].note=e.target.value.slice(0,500);save();}});
+  function autoHide() {
+    const wasPrivate=route==='private';const wasRevealed=revealOpen;hidePrivate();
+    if(wasPrivate){gateTarget=session().mode==='independent'?session().localPlayer:gateTarget;route='handoff';render();}
+    else if(wasRevealed)render();
+    const d=$('#dialog');if(d.open)d.close('cancel');
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)autoHide();});
+  window.addEventListener('blur',autoHide);
+  window.addEventListener('pagehide',autoHide);
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(route==='settings')render();});
+  render();
+  // Storage is tested on the first save, including browsers that expose but deny localStorage.
+  if(!BFStore.readFailed)save();
+})();
+
+</script>
+<script>
+if(location.protocol!=='file:' && 'serviceWorker' in navigator) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
